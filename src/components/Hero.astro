@@ -1,0 +1,88 @@
+---
+import Camera from './Camera.astro';
+import Wheel from './Wheel.astro';
+---
+
+<Camera />
+
+<main class='am-container'>
+  <Wheel
+    classNameExtra='wheel-1'
+    width={500}
+    stringEightChars={'人類社会のすべて'}
+  />
+  <Wheel
+    classNameExtra='wheel-2'
+    width={300}
+    stringEightChars={'すべての人間は国'}
+  />
+  <aside class='center-spin center-absolute'>SPIN</aside>
+
+  <aside class="marcador"></aside>
+</main>
+
+<style is:global>
+  :root {
+    --width-line: 3px;
+    --color: cyan;
+    --box-shadow: 0 0 1vmax var(--color);
+  }
+
+  .am-container {
+    position: relative;
+
+    .marcador {
+      position: relative;
+      left: 50%;
+      top: 50%;
+      transform:  translate(-50%, -550%) scaleY(1.2);
+      background-color: #f00;
+      width: 10px;
+      height: 30px;
+      z-index: 500;
+      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    }
+
+    .center-spin {
+      --spin-width: 106px;
+      width: var(--spin-width);
+      height: var(--spin-width);
+      background: var(--color);
+      box-shadow: var(--box-shadow);
+      z-index: 500;
+      border-radius: 50%;
+      font-size: 1.4vmax;
+      display: flex;
+      flex-wrap: wrap;
+      place-content: center;
+      font-weight: 700;
+    }
+  }
+
+  .center-absolute {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+</style>
+
+<script>
+  const $ = <T extends Element = HTMLElement>(el: string): T =>
+    document.querySelector<T>(el) as T;
+  const getRandomInt = ({ max, min }: { max: number; min: number }) =>
+    ~~(Math.random() * (max - min)) + min;
+  const $wheel_1 = $<HTMLElement>('.wheel-1');
+  const $wheel_2 = $<HTMLElement>('.wheel-2');
+  let value1 = getRandomInt({ min: 0, max: 720 });
+  let value2 = getRandomInt({ min: 0, max: -720 });
+  document.addEventListener('click', e => {
+    const target = e.target as HTMLElement;
+    if (target.matches('.center-spin')) {
+      $wheel_1.style.transform = `translate(-50%, -50%) rotate(${value1}deg)`;
+      $wheel_2.style.transform = `translate(-50%, -50%) rotate(${value2}deg)`;
+      value1 += getRandomInt({ min: 0, max: 720 });
+      value2 += getRandomInt({ min: 0, max: -720 });
+    }
+  });
+</script>

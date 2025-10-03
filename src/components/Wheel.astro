@@ -1,0 +1,87 @@
+---
+interface Props {
+  width?: number;
+  stringEightChars?: string;
+  classNameExtra?: string;
+}
+
+const {
+  width = 500,
+  stringEightChars = '人類社会のすべて',
+  classNameExtra
+} = Astro.props;
+const stringOfChars = stringEightChars.slice(0, 8);
+---
+
+<section
+  class={`am-container-wheel ${classNameExtra}`}
+  style={`--width: ${width}px;`}
+>
+  {
+    [...new Array(4)].map((_, i) => (
+      <span style={`--index-line: ${i + 1};`} class={`line`} />
+    ))
+  }
+  {
+    stringOfChars.split('').map((char, i) => (
+      <span style={`--r: ${i + 1};`} class='num'>
+        <output class='num-text'>{char}</output>
+      </span>
+    ))
+  }
+</section>
+
+<style>
+  .am-container-wheel {
+    width: var(--width);
+    height: var(--width);
+    border-radius: 50%;
+    border: var(--width-line) solid var(--color);
+    box-shadow: var(--box-shadow);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #000;
+    transition: transform 3s ease-in-out;
+
+    &:nth-child(2) {
+      z-index: 5;
+
+      .num {
+        left: 12%;
+      }
+    }
+
+    .num {
+      color: var(--color);
+      text-shadow: var(--box-shadow);
+      font-size: 2.4vmax;
+      position: absolute;
+      left: 10%;
+      top: 50%;
+      transform-origin: calc(var(--width) / 2.3);
+      transform: translate(-50%, -50%) rotate(calc(var(--r) * 45deg));
+
+      .num-text {
+        font-size: inherit;
+        position: relative;
+        display: flex;
+        transform: rotate(-90deg);
+      }
+    }
+
+    .line {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 100%;
+      height: var(--width-line);
+      box-shadow: var(--box-shadow);
+      background-color: var(--color);
+      transform-origin: 0% 50%;
+      transform: rotate(calc(var(--index-line) * 45deg + 22.5deg))
+        translate(-50%, -50%);
+    }
+  }
+</style>
